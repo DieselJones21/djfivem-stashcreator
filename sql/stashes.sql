@@ -1,0 +1,16 @@
+CREATE TABLE IF NOT EXISTS `dj_stashes` (
+    `id` VARCHAR(64) NOT NULL,
+    `label` VARCHAR(64) NOT NULL,
+    `slots` INT NOT NULL DEFAULT 50,
+    `weight` INT NOT NULL DEFAULT 100000,
+    `coords` LONGTEXT NOT NULL,
+    `heading` FLOAT NOT NULL DEFAULT 0,
+    `prompt` VARCHAR(64) NOT NULL DEFAULT 'Open Stash',
+    `personal` TINYINT(1) NOT NULL DEFAULT 0,
+    `jobs` LONGTEXT NULL,
+    `gangs` LONGTEXT NULL,
+    `players` LONGTEXT NULL,
+    `created_by` VARCHAR(64) NULL,
+    `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
